@@ -1,30 +1,56 @@
-# HousePredictionModels
-Multi-Modal House Price Prediction: A comparative study of 21 Deep Learning architectures (including ResNet, Inception, VGG, and DenseNet) that fuse visual data (images) with tabular property features to predict real estate prices.
-# 🏠 Multi-Modal House Price Prediction: A Comparative Study of 21 CNNs
+# Multi-Modal House Price Prediction
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Python](https://img.shields.io/badge/Python-3-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange)
-![Deep Learning](https://img.shields.io/badge/Domain-Real%20Estate-green)
+![Domain](https://img.shields.io/badge/Domain-Real%20Estate-green)
 
-## 📖 Overview
-This repository hosts a comprehensive deep learning framework designed to predict house prices using a **Multi-Modal** approach. Unlike traditional models that rely solely on tabular data (e.g., number of bedrooms, location), this project fuses **visual data** (images of the houses) with **structured data** to improve prediction accuracy.
+A framework for predicting house prices in Zimbabwe from **property photos and listing data together**. It is set up to compare 21 Convolutional Neural Network (CNN) architectures as the image backbone.
 
-The core objective is to benchmark **21 different Convolutional Neural Network (CNN) architectures** to determine which backbone performs best for real estate valuation.
+## Architecture
 
-## 🧠 Architecture
-The model uses a dual-branch neural network structure:
+The model has two branches:
 
-1.  **Visual Branch (CNN):** Processes images to extract aesthetic and condition-based features.
-2.  **Tabular Branch (MLP):** Processes numerical and categorical data (Price, Location, Area, etc.).
-3.  **Fusion Layer:** Concatenates outputs from both branches and passes them through a dense regression head.
+1. **Visual branch (CNN):** extracts features from a photo of the property.
+2. **Tabular branch (dense layer):** processes the listing details.
+3. **Fusion:** joins both outputs and passes them through dense layers that predict the price.
 
 ```mermaid
 graph LR
-    A[Image Input] --> B[CNN Backbone (e.g., ResNet)]
-    C[Tabular Input] --> D[Dense Network]
-    B --> E[Concatenation]
+    A[Property photo] --> B[CNN backbone]
+    C[Listing data] --> D[Dense layer]
+    B --> E[Concatenate]
     D --> E
-    E --> F[Fully Connected Layers]
-    F --> G[Final Price Prediction]
+    E --> F[Dense layers]
+    F --> G[Predicted price]
+```
 
-🔬 Models ImplementedWe compare the following 21 architectures as feature extractors:AlexNetNiN (Network in Network)ZfNetVGGGoogleNet (Inception V1)Inception-V3Highway NetworksInception-V4ResNet (Residual Networks)Inception-ResNet-v2FractalNetWideResNetXceptionResidual Attention NetworkSqueeze-and-Excitation (SE-Net)DenseNetCompetitive Squeeze and ExcitationMobileNet-V2CapsuleNetHRNetV2ResNeXt📂 DatasetThe model is trained on a dataset containing:Images: Exterior shots of properties.Tabular Data: Features including Location, Bedrooms, Bathrooms, Land Area ($m^2$), and Building Area.Target: Listing Price (USD).Note: The dataset used for this project focuses on the real estate market in Zimbabwe.🚀 Installation & UsageClone the repository
+## Models
+
+| Status | Architectures |
+|---|---|
+| Own branch in the code, some simplified (13) | AlexNet, NiN, VGG, ResNet, Inception-V3, Inception-ResNet-v2, Xception, DenseNet, MobileNet-V2, Squeeze-and-Excitation, Highway, WideResNet, CapsuleNet |
+| Placeholder, currently runs a basic CNN (8) | ZfNet, GoogleNet, Inception-V4, FractalNet, Residual Attention, Competitive Squeeze and Excitation, HRNetV2, ResNeXt |
+
+## Dataset
+
+Property listings from Zimbabwe. The dataset is not included in this repository.
+
+- **Images:** property photos (the first photo of each listing is used)
+- **Numeric features:** bedrooms, bathrooms, land area, building area
+- **Categorical features:** location, property type
+- **Target:** listing price in USD
+
+## Getting started
+
+```bash
+git clone https://github.com/TATENDA-MAX/HousePredictionModels.git
+cd HousePredictionModels
+pip install -r requirements.txt
+jupyter notebook HousePredictionModel.ipynb
+```
+
+Set `IMAGE_DIR` and `CSV_FILE` in the configuration cell, and the path in the `read_csv` cell below it, to your own data. The notebook was written in Google Colab, where a GPU is recommended.
+
+## Status
+
+Each model is scored by validation mean absolute error (MAE). The saved run stops during the first model (AlexNet, epoch 6 of 10), so there are no comparison results yet.
